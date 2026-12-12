@@ -1,0 +1,30 @@
+# workflow 이름: GitHub 저장소의 Actions 탭에 이 이름으로 표시돼요.
+name: 01 Hello
+
+# on: 이 workflow를 "언제" 실행할지 정하는 트리거(이벤트) 목록이에요.
+on:
+  # push: 저장소에 커밋이 push될 때마다 자동으로 실행돼요.
+  push:
+  # workflow_dispatch: Actions 탭의 "Run workflow" 버튼으로 직접(수동) 실행할 수 있게 해줘요.
+  workflow_dispatch:
+
+# jobs: 실제로 "무엇을" 할지 정의하는 작업 묶음이에요.
+# job이 여러 개면 기본적으로 서로 다른 가상 머신에서 동시에(병렬로) 실행돼요.
+jobs:
+  # hello: job의 ID(이름)예요. 원하는 이름을 붙일 수 있어요.
+  hello:
+    # runs-on: 이 job을 실행할 가상 머신(runner)의 운영체제예요.
+    runs-on: ubuntu-latest
+
+    # steps: job 안에서 위에서부터 차례대로 실행되는 명령 단계들이에요.
+    # 한 step이 실패하면 기본적으로 그 뒤 step들은 실행되지 않아요.
+    steps:
+      # name: 로그에 표시될 step 이름, run: 실행할 셸 명령이에요.
+      - name: 인사 출력
+        run: echo "Hello, GitHub Actions!"
+
+      - name: 현재 날짜/시간 출력 (runner는 UTC 기준)
+        run: date
+
+      - name: 운영체제 정보 출력
+        run: uname -a
